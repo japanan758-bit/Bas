@@ -1,8 +1,11 @@
 import { createClient } from "@supabase/supabase-js"
 
-const supabaseUrl = "https://nulsebapvygnnskageip.supabase.co"
-const supabaseAnonKey =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bHNlYmFwdnlnbm5za2FnZWlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY4NzMxMjMsImV4cCI6MjA3MjQ0OTEyM30.ZPDf8__OJwFQP7bz4q1EkVzXye78zHKn8AlDHaJy-JQ"
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error("Missing Supabase configuration. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY")
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
