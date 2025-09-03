@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
-import { supabaseServer } from "@/lib/supabase-server"
+import { getSupabaseServer } from "@/lib/supabase-server"
 
 const orderSchema = z.object({
   customer_name: z.string().min(2).max(100),
@@ -28,7 +28,9 @@ function rateLimited(ip: string) {
 }
 
 export async function GET() {
-  const { data, error } = await supabaseServer
+  const supabase = getSupabaseServer()
+  if (!supabase) return NextResponse.json({ error: "Supabase not configured" }, { status: 500 })
+  const { data, error } = await supabase
     .from("orders")
     .select("*")
     .order("created_at", { ascending: false })
@@ -61,7 +63,9 @@ export async function POST(req: Request) {
     status: "جديد" as const,
   }
 
-  const { data, error } = await supabaseServer
+  const supabase = getSupabaseServer()
+  if (!supabase) return NextResponse.json({ error: "Supabase not configured" }, { status: 500 })
+  const { data, error } = await supabase
     .from("orders")
     .insert([insertData])
     .select()
